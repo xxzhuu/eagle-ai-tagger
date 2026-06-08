@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI 智能标注</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <!-- Header -->
+    <header class="header">
+      <h1>🤖 AI 智能标注</h1>
+      <p class="subtitle">选中图片 → AI 分析 → 自动添加标签 & 标注</p>
+    </header>
+
+    <!-- API 配置区 -->
+    <section class="card" id="settings-card">
+      <div class="card-header">
+        <span class="card-icon">⚙️</span>
+        <span>API 配置</span>
+        <button class="btn-icon" id="toggleSettings" title="折叠/展开">▼</button>
+      </div>
+      <div class="card-body" id="settingsBody">
+        <label class="field">
+          <span>MiniMax API Key</span>
+          <input type="password" id="apiKey"
+                 placeholder="sk-api-xxxxxxxxxxxxx"
+                 autocomplete="off">
+          <span class="hint">使用 MiniMax M3 多模态模型分析图片</span>
+        </label>
+        <label class="field">
+          <span>自定义提示词（可选）</span>
+          <textarea id="customPrompt" rows="3"
+                    placeholder="留空使用默认提示词"></textarea>
+          <span class="hint">用 {{tags}} 表示期望的标签类别</span>
+        </label>
+        <div class="field-row">
+          <label class="checkbox-label">
+            <input type="checkbox" id="autoApply" checked>
+            <span>🚀 自动应用到 Eagle（分析完即写回）</span>
+          </label>
+        </div>
+        <div class="field-row">
+          <label class="checkbox-label">
+            <input type="checkbox" id="skipTagged">
+            <span>跳过已有标签的图片</span>
+          </label>
+          <label class="checkbox-label">
+            <input type="checkbox" id="mergeTags" checked>
+            <span>合并而非替换现有标签</span>
+          </label>
+        </div>
+        <button class="btn btn-secondary" id="saveSettings">💾 保存配置</button>
+      </div>
+    </section>
+
+    <!-- 操作区 -->
+    <section class="card">
+      <div class="card-body actions">
+        <button class="btn btn-primary" id="btnRefresh">
+          🔄 获取选中图片
+        </button>
+        <button class="btn btn-primary" id="btnAnalyze" disabled>
+          🧠 AI 分析
+        </button>
+      </div>
+      <div class="status-bar" id="statusBar">
+        <span id="selectedCount">未获取选中项</span>
+      </div>
+    </section>
+
+    <!-- 进度条 -->
+    <section class="card" id="progressCard" style="display:none">
+      <div class="card-body">
+        <div class="progress-bar">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <div class="progress-text" id="progressText"></div>
+      </div>
+    </section>
+
+    <!-- 结果列表 -->
+    <section class="card" id="resultsCard">
+      <div class="card-header">
+        <span class="card-icon">📋</span>
+        <span>分析结果</span>
+        <span class="badge" id="resultCount">0</span>
+      </div>
+      <div class="result-list" id="resultList">
+        <div class="empty-state">
+          <span class="empty-icon">🖼️</span>
+          <p>在 Eagle 中选中图片后<br>点击「获取选中图片」开始</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom Action (仅在非自动模式下显示) -->
+    <footer class="footer" id="applyFooter" style="display:none">
+      <button class="btn btn-success" id="btnApply" disabled>
+        ✅ 应用到 Eagle
+      </button>
+    </footer>
+  </div>
+
+  <script src="main.js"></script>
+</body>
+</html>

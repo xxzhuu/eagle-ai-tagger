@@ -1,0 +1,20 @@
+{
+  "id": "EAGLE-AI-TAGGER",
+  "version": "1.0.0",
+  "platform": "all",
+  "arch": "all",
+  "name": "AI 智能标注",
+  "logo": "/logo.png",
+  "keywords": ["ai", "tag", "annotation", "auto", "智能", "标注", "标签"],
+  "devTools": false,
+  "main": {
+    "url": "index.html",
+    "width": 480,
+    "height": 680,
+    "minWidth": 420,
+    "minHeight": 560,
+    "resizable": true,
+    "frame": true,
+    "backgroundColor": "#f8f9fa"
+  }
+}
